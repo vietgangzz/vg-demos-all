@@ -50,6 +50,15 @@
             "minSdkVersion": 26
           }
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Instant uses the camera to take your instant photo.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
       ]
     ],
     "experiments": {

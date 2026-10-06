@@ -9,6 +9,7 @@ import MetroRiver from '@/demos/metro-river';
 import MetroLive from '@/demos/metro-live';
 import MetroOnboard from '@/demos/metro-onboard';
 import MetroTap from '@/demos/metro-tap';
+import Instant from '@/demos/instant';
 import Phin from '@/demos/phin';
 import SpringCard from '@/demos/spring-card';
 import Weather from '@/demos/weather';
@@ -31,6 +32,19 @@ export type Demo = {
  * and default-exports a full-screen component.
  */
 export const demos: Demo[] = [
+  {
+    id: 'instant',
+    title: 'Instant · Shake It',
+    description:
+      'An instant camera in 3D, leatherette and brushed metal in the old rangefinder style. Pull the lens, look through the eyepiece, shoot: the print slides out dark. Shake your phone and it develops in Fujifilm-style colour.',
+    vi: {
+      title: 'Instant · Lắc cho ảnh hiện',
+      description:
+        'Máy ảnh chụp lấy liền 3D, da sần và nhôm xước kiểu rangefinder cổ. Kéo ống kính, nhìn qua kính ngắm, chụp: tấm ảnh trượt ra còn tối. Lắc điện thoại cho ảnh hiện, màu film kiểu Fujifilm.',
+    },
+    author: 'VG Team',
+    component: Instant,
+  },
   {
     id: 'phin',
     title: 'Phin · Coffee, Taken Apart',
