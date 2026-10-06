@@ -9,6 +9,7 @@ import MetroRiver from '@/demos/metro-river';
 import MetroLive from '@/demos/metro-live';
 import MetroOnboard from '@/demos/metro-onboard';
 import MetroTap from '@/demos/metro-tap';
+import Ink from '@/demos/ink';
 import Instant from '@/demos/instant';
 import Phin from '@/demos/phin';
 import SpringCard from '@/demos/spring-card';
@@ -32,6 +33,19 @@ export type Demo = {
  * and default-exports a full-screen component.
  */
 export const demos: Demo[] = [
+  {
+    id: 'ink',
+    title: 'Thuỷ Mặc · Ink Wash',
+    description:
+      'Four pages of Vietnamese ink and lacquer painting, turned with a brush: swipe and the next page soaks in along your finger like ink on dó paper; swipe back and water washes it away.',
+    vi: {
+      title: 'Thuỷ Mặc · Chuyển trang bằng mực',
+      description:
+        'Bốn trang tranh thuỷ mặc và sơn mài, lật bằng nét cọ: vuốt là trang mới thấm vào theo ngón tay như mực trên giấy dó; vuốt lại thì nước rửa trôi mực.',
+    },
+    author: 'VG Team',
+    component: Ink,
+  },
   {
     id: 'instant',
     title: 'Instant · Shake It',
