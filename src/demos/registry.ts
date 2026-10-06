@@ -9,6 +9,7 @@ import MetroRiver from '@/demos/metro-river';
 import MetroLive from '@/demos/metro-live';
 import MetroOnboard from '@/demos/metro-onboard';
 import MetroTap from '@/demos/metro-tap';
+import Phin from '@/demos/phin';
 import SpringCard from '@/demos/spring-card';
 import Weather from '@/demos/weather';
 
@@ -30,6 +31,19 @@ export type Demo = {
  * and default-exports a full-screen component.
  */
 export const demos: Demo[] = [
+  {
+    id: 'phin',
+    title: 'Phin · Coffee, Taken Apart',
+    description:
+      'A Vietnamese phin in 3D. Pinch it apart into its five parts, then brew: pour, drip onto condensed milk, stir and ice. Cà phê sữa đá.',
+    vi: {
+      title: 'Phin · Bóc tách phin cà phê',
+      description:
+        'Phin cà phê 3D. Chụm hai ngón để bóc tách năm bộ phận, rồi pha: rót nước, nhỏ giọt xuống sữa đặc, khuấy, thêm đá. Cà phê sữa đá.',
+    },
+    author: 'VG Team',
+    component: Phin,
+  },
   {
     id: 'weather',
     title: 'Trời · 3D Weather',
