@@ -1,0 +1,32 @@
+/* CardMap design tokens v2. Single source of truth: see design/DESIGN-SYSTEM.md. */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+:root{
+  /* Brand: jade */
+  --jade-50:#f2fbf6;--jade-100:#dff7ea;--jade-200:#b9ecd2;--jade-300:#85dab3;--jade-400:#48bd8e;
+  --jade-500:#1a9a70;--jade-600:#087f5b;--jade-700:#066549;--jade-800:#0a4f3a;--jade-900:#0d3a2c;
+  /* Accent: coral (contactless signal) + apricot */
+  --coral-500:#f08060;--coral-600:#d9633f;--coral-100:#ffe9e1;--apricot-300:#f5c77c;--apricot-100:#fff3d9;
+  /* Neutrals: cool, near-neutral grays so green stays a signal, not wallpaper */
+  --night:#0C2820;--night-2:#143A30;
+  --ink-900:#0B1713;--ink-700:#2A3731;--ink-500:#51605A;--ink-400:#78867F;--ink-300:#AAB5AF;
+  --line:#DADFDB;--line-strong:#B4BDB7;--surface:#fff;--canvas:#ECEFEB;--sunken:#E3E8E4;
+  /* Status: solid, saturated, always dot/label + color */
+  --ok-fg:#05452E;--ok-bg:#C6F0D9;--ok-dot:#0A8A5C;--ok-solid:#0A8A5C;
+  --warn-fg:#4F3200;--warn-bg:#FFE08A;--warn-dot:#D99A00;--warn-solid:#F5B301;
+  --bad-fg:#7E1F0D;--bad-bg:#FFCDBF;--bad-dot:#D6402B;--bad-solid:#D6402B;
+  --none-fg:#3C4A53;--none-bg:#DCE3E8;--none-dot:#6B7A84;--none-solid:#6B7A84;
+  --info-fg:#0F3F66;--info-bg:#D6E9FA;
+  /* Type */
+  --font:'Be Vietnam Pro',system-ui,sans-serif;
+  --text-xs:.6875rem;--text-sm:.8125rem;--text-md:.9375rem;--text-lg:1.125rem;--text-xl:1.375rem;
+  /* Space (4px base) */
+  --s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.25rem;--s-6:1.5rem;--s-8:2rem;
+  /* Shape + elevation */
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;
+  --shadow-1:0 1px 2px #12302a0f,0 1px 1px #12302a08;
+  --shadow-2:0 4px 14px #12302a14,0 1px 3px #12302a0d;
+  --shadow-3:0 18px 60px #12302a38;
+  --ring:0 0 0 3px #48bd8e66;
+  --ease:cubic-bezier(.2,.7,.2,1);--dur:.16s;
+  --control-h:44px;
+}

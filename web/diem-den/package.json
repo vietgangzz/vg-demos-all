@@ -1,0 +1,16 @@
+{
+  "name": "diem-den-poc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "dev": "bun run build && bun scripts/preview.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src scripts",
+    "test": "bun test src/domain.test.ts src/review-domain.test.ts src/map-clusters.test.ts src/community.test.ts",
+    "icons:export": "bun scripts/export-icons.ts",
+    "test:db": "bun test scripts/reviews-db.test.ts"
+  },
+  "dependencies": {"leaflet": "1.9.4", "react": "19.2.3", "react-dom": "19.2.3"},
+  "devDependencies": {"@electric-sql/pglite": "0.6.1", "@types/leaflet": "1.9.23", "@types/bun": "1.4.5", "@types/react": "19.2.18", "@types/react-dom": "19.2.7", "typescript": "6.0.3"}
+}

@@ -1,0 +1,9 @@
+{
+  "project_ref": "xxqqxdepcdxgadskhwqo",
+  "verified_at": "2026-11-30T05:47:39.250Z",
+  "assertions": 36,
+  "temporary_users_removed": true,
+  "temporary_test_place_removed": true,
+  "seeded_examples": 4,
+  "smtp": "Supabase default testing transport; external-user SMTP not configured"
+}
