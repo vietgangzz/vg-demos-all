@@ -23,7 +23,7 @@ export function FilterBar({query, city, card, category, readyOnly, radius, hasOr
       {hasOrigin && <label className="radius-filter"><span className="sr-only">Bán kính</span><select value={radius} onChange={event => onRadius(Number(event.target.value))}>{[1, 3, 5, 10].map(radius => <option key={radius} value={radius}>{radius} km</option>)}</select></label>}
     </div>
     <div className="filter-secondary"><div className="categories" aria-label="Lọc theo danh mục">{["Tất cả", ...categories].map(item => <button key={item} aria-pressed={category === item} onClick={() => onCategory(item)}>{item !== "Tất cả" && <VenueIcon category={item as Category} />}{item}</button>)}</div>
-      <label className="checkbox ready-filter"><input type="checkbox" checked={readyOnly} onChange={event => onReady(event.target.checked)} />Sẵn sàng thanh toán (4–5)</label>
+      <label className="checkbox ready-filter"><input type="checkbox" checked={readyOnly} onChange={event => onReady(event.target.checked)} />Từ 4 sao trở lên</label>
     </div>
   </section>;
 }

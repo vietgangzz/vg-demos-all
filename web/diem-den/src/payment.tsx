@@ -7,7 +7,7 @@ export function PaymentDetail({place}: {place: Place}) {
   return <section className="payment-detail" aria-label="Thông tin thanh toán">
     <p className="verification pd-source">Nguồn ghi nhận ban đầu: {verification.label}</p>
     {verification.stale && <p className="stale">Thông tin đã hơn 90 ngày, cần kiểm tra lại trước khi đến.</p>}
-    <div className="card-tags" aria-label="Phương thức thanh toán được ghi nhận">{place.accepted_cards.length ? place.accepted_cards.map(card => <CardChip key={card} name={card} />) : <span>Chưa rõ loại thẻ</span>}</div>
+    <div className="card-tags sr-only" aria-label="Phương thức thanh toán được ghi nhận">{place.accepted_cards.length ? place.accepted_cards.map(card => <CardChip key={card} name={card} />) : <span>Chưa rõ loại thẻ</span>}</div>
     <dl><div><dt>Phụ phí</dt><dd>{({unknown: "Chưa có thông tin", none_reported: "Chưa ghi nhận", reported: "Có ghi nhận — xem điều kiện"})[place.surcharge]}</dd></div>
       <div><dt>Ghi nhận gần nhất</dt><dd>{place.last_verified_on ? new Intl.DateTimeFormat("vi-VN", {timeZone: "UTC"}).format(new Date(place.last_verified_on)) : "Chưa xác thực"}</dd></div>
       {place.chain && <div><dt>Chuỗi</dt><dd>{place.chain}</dd></div>}</dl>

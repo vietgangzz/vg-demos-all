@@ -9,11 +9,11 @@ import {Reviews} from "./reviews";
 import type {Session, Stats} from "./api";
 import neighborhoodArt from "./assets/brand/cardmap-scene.svg";
 
-export function Sidebar({places, selected, origin, loading, error, onSelect, onBack, onRetry, onClearFilters, onEdit, session, onLogin, stats, onChanged, routePanel, stopMeta}: {
+export function Sidebar({places, selected, origin, loading, error, onSelect, onBack, onRetry, onClearFilters, onEdit, session, onLogin, stats, onChanged, onHelp, routePanel, stopMeta}: {
   places: Place[]; selected?: Place; origin?: Coordinates; loading: boolean; error: string;
   onSelect: (id: string) => void; onBack: () => void; onRetry: () => void;
   onClearFilters: () => void; onEdit?: () => void;
-  session: Session | null; onLogin: () => void; stats: Stats | null; onChanged: () => void;
+  session: Session | null; onLogin: () => void; stats: Stats | null; onChanged: (message?: string) => void; onHelp?: () => void;
   routePanel?: ReactNode; stopMeta?: Record<string, string>;
 }) {
   return <aside className="sidebar" aria-label="Thông tin điểm bán">
@@ -26,11 +26,12 @@ export function Sidebar({places, selected, origin, loading, error, onSelect, onB
           <button className="back-button" onClick={onBack}><Icon name="back" />Danh sách địa điểm</button>
           <div className="detail-category"><span className="venue-badge" style={{background: venueIcons[selected.category].background}}><VenueIcon category={selected.category} /></span><p className="eyebrow">{selected.category}{!selected.published && " · Bản nháp"}</p></div>
           <h2>{selected.name}</h2><p className="address"><Icon name="pin" />{selected.address} · {selected.city}</p>
-          <ReadinessBlock place={selected} session={session} onLogin={onLogin} onChanged={onChanged} />
-          <TrustBlock place={selected} session={session} stats={stats} onLogin={onLogin} onChanged={onChanged} />
+          <div className="quick-accept"><p className="eyebrow">Nhận thanh toán bằng</p><div className="card-tags">{selected.accepted_cards.length ? selected.accepted_cards.map(card => <CardChip key={card} name={card} />) : <span>Chưa rõ phương thức</span>}</div></div>
+          <div className="detail-actions top"><a className="primary" href={mapsLink(selected)} target="_blank" rel="noreferrer">Chỉ đường với Google Maps</a>{onEdit && <button onClick={onEdit}>Chỉnh sửa</button>}</div>
+          <ReadinessBlock place={selected} session={session} onLogin={onLogin} onChanged={onChanged} onHelp={onHelp} />
+          <TrustBlock place={selected} session={session} stats={stats} onLogin={onLogin} onChanged={onChanged} onHelp={onHelp} />
           <PaymentDetail place={selected} />
           <p className="description">{selected.description}</p>
-          <div className="detail-actions"><a className="primary" href={mapsLink(selected)} target="_blank" rel="noreferrer">Chỉ đường với Google Maps</a>{onEdit && <button onClick={onEdit}>Chỉnh sửa</button>}</div>
           <Reviews key={`${selected.id}:${session?.user.id ?? "guest"}`} placeId={selected.id} session={session} onLogin={onLogin} />
         </section> : places.length ? <div className="place-list" aria-label="Danh sách địa điểm">{places.map(place => <button key={place.id} className="place-card" onClick={() => onSelect(place.id)} aria-label={`Xem ${place.name}`}>
           <span className="venue-badge" style={{background: venueIcons[place.category].background}}><VenueIcon category={place.category} /></span>

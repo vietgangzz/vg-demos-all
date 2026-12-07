@@ -467,3 +467,28 @@ p.error>svg{margin-top:2px}
 .rp-form>summary{cursor:pointer;font-size:var(--text-sm);font-weight:700;color:var(--ink-700);padding:.3rem 0;list-style:none}.rp-form>summary::-webkit-details-marker{display:none}
 .rp-form>summary::after{content:' ▾';color:var(--ink-500)}.rp-form[open]>summary{display:none}.rp-form>*:not(summary){margin-top:.7rem}.rp-form>.geo-field{margin-top:.7rem}
 .rp-summary{border-top:0;padding-top:0}
+/* ── v8 clarity: help, vote hints, detail order, route steps ── */
+.help-button{background:#ffffff1f;border:1px solid #ffffff40;color:#fff;min-height:38px;gap:.45rem;border-radius:var(--r-pill)}.help-button:hover{background:#ffffff33}
+.help-button span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--apricot-300);color:#3b2600;font-size:.75rem;font-weight:800}
+.help-dot{display:inline-grid;place-items:center;width:18px;height:18px;min-height:0;padding:0;border-radius:50%;margin-left:.3rem;font-size:.6875rem;font-weight:800;color:var(--ink-700);background:var(--sunken);border:1px solid var(--line-strong);vertical-align:middle}
+.help-dot:hover{background:var(--warn-bg);border-color:var(--warn-dot)}
+.help-steps{list-style:none;padding:0;margin:0 0 .6rem;display:grid;gap:.6rem}.help-steps li{display:flex;gap:.8rem;align-items:flex-start}
+.help-steps li>b{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--jade-600);color:#fff}.help-steps strong{display:block}.help-steps p{font-size:var(--text-sm);color:var(--ink-700)}
+.help-h{font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-500);margin:1.4rem 0 .6rem}
+.help-stars,.help-trust{list-style:none;padding:0;margin:0 0 .6rem;display:grid;gap:.45rem}.help-stars li{display:flex;gap:.7rem;align-items:center;font-size:var(--text-sm)}.help-stars .stars{flex-shrink:0}
+.help-trust li{display:grid;grid-template-columns:150px 1fr;gap:.6rem;align-items:center;font-size:var(--text-sm)}.help-trust .trust{justify-self:start}
+.help-methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem;margin-bottom:1rem}.help-methods span{display:flex;align-items:center;gap:.5rem;font-size:var(--text-sm);font-weight:600;background:var(--canvas);padding:.4rem .6rem;border-radius:var(--r-sm)}
+.rb-vote [role=radiogroup] button{flex-direction:column;gap:0;min-height:54px;padding:.3rem 0;line-height:1.2}.rb-vote [role=radiogroup] button span{font-size:1.05rem;font-weight:800}.rb-vote [role=radiogroup] button small{font-size:.625rem;font-weight:600;color:var(--ink-500);margin:0}
+.rb-vote [role=radiogroup] button.is-mine small{color:#ffffffcc}
+.rb-hint{min-height:2.6em;display:block;margin-top:.5rem;font-size:.75rem;line-height:1.5;color:var(--ink-700)}.rb-hint b{color:var(--ink-900)}
+.quick-accept{margin-top:var(--s-4)}.quick-accept .eyebrow{margin-bottom:.4rem}.quick-accept .card-tags{margin:0}
+.detail-actions.top{margin:.9rem 0 0}
+.stars+b{white-space:nowrap}
+.readiness{white-space:normal;line-height:1.35}
+.rp-bar{background:var(--canvas);border-radius:var(--r-sm);padding:.6rem .8rem .5rem}.rp-bar-head,.rp-bar-foot{display:flex;justify-content:space-between;gap:.5rem;font-size:.6875rem;font-weight:700;color:var(--ink-700)}.rp-bar-foot{color:var(--ink-500);font-weight:600}
+.rp-track{position:relative;height:26px;margin:.2rem 6px}.rp-track::before{content:'';position:absolute;left:0;right:0;top:11px;height:4px;border-radius:99px;background:var(--line-strong)}
+.rp-dot{position:absolute;top:5px;width:16px;height:16px;min-height:0;padding:0;margin-left:-8px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 3px #0c282060;background:var(--none-solid)}
+.rp-dot.level-4,.rp-dot.level-5{background:var(--ok-solid)}.rp-dot.level-3{background:var(--warn-solid)}.rp-dot.level-1,.rp-dot.level-2{background:var(--bad-solid)}.rp-dot:hover{transform:scale(1.35);z-index:2}
+.rp-cats{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}.rp-cats>span{font-size:.75rem;font-weight:700;color:var(--ink-500)}
+.rp-cats button{min-height:34px;padding:.25rem .7rem .25rem .5rem;border-radius:var(--r-pill);font-size:.75rem}.rp-cats button svg{width:16px;height:16px}.rp-cats button[aria-pressed=true]{background:var(--ink-900);color:#fff;border-color:var(--ink-900)}.rp-cats button[aria-pressed=true] svg path{stroke:#fff}
+.geo-field>label>span{font-size:.8125rem}

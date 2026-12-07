@@ -10,6 +10,7 @@ import {FilterBar} from "./filterbar";
 import {Icon} from "./icons";
 import {LevelChip, LevelDialog} from "./rating";
 import {RoutePanel} from "./route-panel";
+import {HelpDialog} from "./help";
 import {alongRoute, formatKm, type RouteResult} from "./routing";
 import appIcon from "./assets/brand/cardmap-mark.svg";
 import "./styles.css";
@@ -34,6 +35,7 @@ function App() {
   const [editing, setEditing] = useState<Place | "new" | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
   const [levelOpen, setLevelOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [routeOpen, setRouteOpen] = useState(false);
   const [route, setRoute] = useState<RouteResult | null>(null);
   const [routeRadius, setRouteRadius] = useState(5);
@@ -97,7 +99,7 @@ function App() {
     <header className="app-header">
       <a className="brand" href="#" aria-label="CardMap — Trang chủ"><img className="brand-app-icon" src={appIcon} alt="" width="36" height="36" />CardMap<span className="brand-period">.</span></a>
       <span className="header-description">Biết nơi nhận thẻ. An tâm thanh toán.</span>
-      <div className="header-actions"><span className="poc-label">BẢN THỬ NGHIỆM</span>{session ? <>{stats && <LevelChip stats={stats} onOpen={() => setLevelOpen(true)} />}{session.isAdmin && <button className="primary" onClick={() => setEditing("new")}><Icon name="plus" />Thêm địa điểm</button>}<button onClick={logout}>Đăng xuất</button></>
+      <div className="header-actions"><span className="poc-label">BẢN THỬ NGHIỆM</span><button className="help-button" onClick={() => setHelpOpen(true)}><span aria-hidden="true">?</span>Hướng dẫn</button>{session ? <>{stats && <LevelChip stats={stats} onOpen={() => setLevelOpen(true)} />}{session.isAdmin && <button className="primary" onClick={() => setEditing("new")}><Icon name="plus" />Thêm địa điểm</button>}<button onClick={logout}>Đăng xuất</button></>
         : <button onClick={() => setLoginOpen(true)}>Đăng nhập</button>}</div>
     </header>
     <div className="stage">
@@ -109,12 +111,13 @@ function App() {
     <main className="map-workspace" id="results">
       <Sidebar places={shown} selected={selected} origin={origin} loading={loading} error={error} onSelect={setSelectedId} onBack={() => setSelectedId(null)} onClearFilters={clearFilters}
         onRetry={() => {setLoading(true); setError(""); setReload(value => value + 1);}} onEdit={session?.isAdmin && selected ? () => setEditing(selected) : undefined}
-        session={session} onLogin={() => setLoginOpen(true)} stats={session ? stats : null} onChanged={() => setReload(value => value + 1)}
-        stopMeta={stopMeta} routePanel={routeOpen ? <RoutePanel route={route} radius={routeRadius} onRadius={setRouteRadius} stopCount={shown.length}
+        session={session} onLogin={() => setLoginOpen(true)} stats={session ? stats : null} onHelp={() => setHelpOpen(true)} onChanged={message => {setReload(value => value + 1); if (message) setMessage(message);}}
+        stopMeta={stopMeta} routePanel={routeOpen ? <RoutePanel route={route} radius={routeRadius} onRadius={setRouteRadius} stops={stops ?? []} category={category} onCategory={value => {setCategory(value); setSelectedId(null);}} onSelect={setSelectedId}
           onResult={value => {setRoute(value); setSelectedId(null);}} onClose={() => {setRouteOpen(false); setRoute(null);}} /> : undefined} />
       <MapView places={loading || error ? [] : shown} selectedId={selected?.id ?? null} onSelect={setSelectedId} route={route?.coords ?? null} />
     </main>
     </div>
+    {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} onLevels={session && stats ? () => setLevelOpen(true) : undefined} />}
     {levelOpen && stats && session && <LevelDialog stats={stats} isAdmin={session.isAdmin} onClose={() => setLevelOpen(false)} />}
     {loginOpen && <Login onClose={() => setLoginOpen(false)} onSession={session => {setLoading(true); setError(""); setSession(session); setLoginOpen(false); setMessage(session.isAdmin ? "Đã đăng nhập quản trị." : "Đã đăng nhập. Bạn có thể gửi review trải nghiệm thanh toán.");}} />}
     {editing && session?.isAdmin && <PlaceForm place={editing === "new" ? undefined : editing} session={session} onClose={() => setEditing(null)} onSaved={saved} />}
