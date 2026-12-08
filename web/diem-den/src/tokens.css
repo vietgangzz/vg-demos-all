@@ -8,8 +8,8 @@
   --coral-500:#f08060;--coral-600:#d9633f;--coral-100:#ffe9e1;--apricot-300:#f5c77c;--apricot-100:#fff3d9;
   /* Neutrals: cool, near-neutral grays so green stays a signal, not wallpaper */
   --night:#0C2820;--night-2:#143A30;
-  --ink-900:#0B1713;--ink-700:#2A3731;--ink-500:#51605A;--ink-400:#78867F;--ink-300:#AAB5AF;
-  --line:#DADFDB;--line-strong:#B4BDB7;--surface:#fff;--canvas:#ECEFEB;--sunken:#E3E8E4;
+  --ink-900:#0B1713;--ink-700:#2A3731;--ink-500:#46554E;--ink-400:#6E7C75;--ink-300:#AAB5AF;
+  --line:#E3E8E5;--line-strong:#C6D0CA;--surface:#fff;--canvas:#F4F7F5;--sunken:#EAF0EC;
   /* Status: solid, saturated, always dot/label + color */
   --ok-fg:#05452E;--ok-bg:#C6F0D9;--ok-dot:#0A8A5C;--ok-solid:#0A8A5C;
   --warn-fg:#4F3200;--warn-bg:#FFE08A;--warn-dot:#D99A00;--warn-solid:#F5B301;
