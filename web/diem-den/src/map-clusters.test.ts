@@ -18,9 +18,16 @@ test("identical coordinates remain a single cluster for the place picker", () =>
 test("diagonal neighbors outside the actual radius do not merge", () => {
   expect(clusterMapPoints([{id: "a", x: 0, y: 0}, {id: "b", x: 45, y: 45}])).toHaveLength(2);
 });
-test("transitive overlaps cannot leave a middle pin covering a cluster", () => {
-  const points = [{id: "a", x: 0, y: 0}, {id: "b", x: 40, y: 0}, {id: "c", x: 80, y: 0}];
-  expect(clusterMapPoints(points)).toHaveLength(1);
-  expect(points.map(point => point.x)).toEqual([0, 40, 80]);
+test("no two markers (pins or cluster badges) end up overlapping", () => {
+  const points = [{id: "a", x: 0, y: 0}, {id: "b", x: 40, y: 0}, {id: "c", x: 80, y: 0}, {id: "d", x: 30, y: 30}];
+  const groups = clusterMapPoints(points);
+  for (const a of groups) for (const b of groups) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(52);
+  expect(groups.flatMap(group => group.points)).toHaveLength(4);
+  expect(points.map(point => point.x)).toEqual([0, 40, 80, 30]);
   expect(clusterMapPoints([])).toEqual([]);
+});
+
+test("evenly spaced stops along a road do not chain into one cluster", () => {
+  const road = Array.from({length: 10}, (_, i) => ({id: String(i), x: i * 40, y: 0}));
+  expect(clusterMapPoints(road).length).toBeGreaterThan(3);
 });

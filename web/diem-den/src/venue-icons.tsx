@@ -22,10 +22,10 @@ function svgEl(name: string, attributes: Record<string, string>) {
 }
 
 // One teardrop pin: body color = payment readiness, white disc + glyph color = venue category.
-export function createVenueMarker(category: Category, readiness: number, selected: boolean, label?: string): HTMLElement {
+export function createVenueMarker(category: Category, readiness: number, selected: boolean, label?: string, hovered = false): HTMLElement {
   const icon = venueIcons[category];
   const marker = document.createElement("span");
-  marker.className = `map-pin level-${readiness}${selected ? " active" : ""}`;
+  marker.className = `map-pin level-${readiness}${selected ? " active" : ""}${hovered ? " is-hover" : ""}`;
   const svg = svgEl("svg", {viewBox: "0 0 40 52", width: "40", height: "52", "aria-hidden": "true"});
   svg.appendChild(svgEl("path", {class: "pin-body", d: "M20 50.5C20 50.5 3.5 33.5 3.5 19.5a16.5 16.5 0 0 1 33 0C36.5 33.5 20 50.5 20 50.5Z"}));
   svg.appendChild(svgEl("circle", {cx: "20", cy: "19.5", r: "11.5", fill: "#fff"}));

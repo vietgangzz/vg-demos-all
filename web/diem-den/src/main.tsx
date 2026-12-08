@@ -36,6 +36,8 @@ function App() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [levelOpen, setLevelOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [routeOpen, setRouteOpen] = useState(false);
   const [route, setRoute] = useState<RouteResult | null>(null);
   const [routeRadius, setRouteRadius] = useState(5);
@@ -48,6 +50,18 @@ function App() {
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, [session, reload]);
+
+  // Toasts confirm and get out of the way.
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(""), 4500);
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  // On phones the detail renders below the map: bring it into view when a place is picked.
+  useEffect(() => {
+    if (selectedId && matchMedia("(max-width: 700px)").matches) document.querySelector(".sidebar")?.scrollIntoView({behavior: "smooth", block: "start"});
+  }, [selectedId]);
 
   useEffect(() => {
     if (!session) return;
@@ -99,11 +113,11 @@ function App() {
     <header className="app-header">
       <a className="brand" href="#" aria-label="CardMap — Trang chủ"><img className="brand-app-icon" src={appIcon} alt="" width="36" height="36" />CardMap<span className="brand-period">.</span></a>
       <span className="header-description">Biết nơi nhận thẻ. An tâm thanh toán.</span>
-      <div className="header-actions"><span className="poc-label">BẢN THỬ NGHIỆM</span><button className="help-button" onClick={() => setHelpOpen(true)}><span aria-hidden="true">?</span>Hướng dẫn</button>{session ? <>{stats && <LevelChip stats={stats} onOpen={() => setLevelOpen(true)} />}{session.isAdmin && <button className="primary" onClick={() => setEditing("new")}><Icon name="plus" />Thêm địa điểm</button>}<button onClick={logout}>Đăng xuất</button></>
+      <div className="header-actions"><span className="poc-label">BẢN THỬ NGHIỆM</span><button className="help-button" onClick={() => setHelpOpen(true)} aria-label="Hướng dẫn"><span aria-hidden="true">?</span><em className="hb-label">Hướng dẫn</em></button>{session ? <>{stats && <LevelChip stats={stats} onOpen={() => setLevelOpen(true)} />}{session.isAdmin && <button className="primary" onClick={() => setEditing("new")}><Icon name="plus" />Thêm địa điểm</button>}<button onClick={logout}>Đăng xuất</button></>
         : <button onClick={() => setLoginOpen(true)}>Đăng nhập</button>}</div>
     </header>
     <div className="stage">
-    <FilterBar query={query} city={city} card={card} category={category} readyOnly={readyOnly} radius={radius} hasOrigin={Boolean(origin)} locating={locating} routeOpen={routeOpen} onRoute={() => {setRouteOpen(value => !value); setSelectedId(null);}}
+    <FilterBar query={query} city={city} card={card} category={category} readyOnly={readyOnly} radius={radius} hasOrigin={Boolean(origin)} locating={locating} routeOpen={routeOpen} onRoute={() => {if (routeOpen) setRoute(null); setRouteOpen(!routeOpen); setSelectedId(null);}} filtersOpen={filtersOpen} onFilters={() => setFiltersOpen(value => !value)}
       onQuery={value => {setQuery(value); setSelectedId(null);}} onCity={value => {setCity(value); setSelectedId(null);}}
       onCard={value => {setCard(value); setSelectedId(null);}} onCategory={value => {setCategory(value); setSelectedId(null);}}
       onReady={value => {setReadyOnly(value); setSelectedId(null);}} onRadius={setRadius} onLocate={origin ? () => setOrigin(undefined) : locate} />
@@ -112,9 +126,9 @@ function App() {
       <Sidebar places={shown} selected={selected} origin={origin} loading={loading} error={error} onSelect={setSelectedId} onBack={() => setSelectedId(null)} onClearFilters={clearFilters}
         onRetry={() => {setLoading(true); setError(""); setReload(value => value + 1);}} onEdit={session?.isAdmin && selected ? () => setEditing(selected) : undefined}
         session={session} onLogin={() => setLoginOpen(true)} stats={session ? stats : null} onHelp={() => setHelpOpen(true)} onChanged={message => {setReload(value => value + 1); if (message) setMessage(message);}}
-        stopMeta={stopMeta} routePanel={routeOpen ? <RoutePanel route={route} radius={routeRadius} onRadius={setRouteRadius} stops={stops ?? []} category={category} onCategory={value => {setCategory(value); setSelectedId(null);}} onSelect={setSelectedId}
+        stopMeta={stopMeta} onHover={setHoveredId} routePanel={routeOpen ? <RoutePanel route={route} radius={routeRadius} onRadius={setRouteRadius} stops={stops ?? []} category={category} onCategory={value => {setCategory(value); setSelectedId(null);}} onSelect={setSelectedId}
           onResult={value => {setRoute(value); setSelectedId(null);}} onClose={() => {setRouteOpen(false); setRoute(null);}} /> : undefined} />
-      <MapView places={loading || error ? [] : shown} selectedId={selected?.id ?? null} onSelect={setSelectedId} route={route?.coords ?? null} />
+      <MapView places={loading || error ? [] : shown} selectedId={selected?.id ?? null} onSelect={setSelectedId} route={route?.coords ?? null} hoveredId={hoveredId} loading={loading} />
     </main>
     </div>
     {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} onLevels={session && stats ? () => setLevelOpen(true) : undefined} />}

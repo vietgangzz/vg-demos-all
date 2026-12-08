@@ -5,7 +5,7 @@ import {createVenueMarker} from "./venue-icons";
 
 type MerchantPoint = MapPoint & {place: Place};
 
-export function renderMapMarkers(map: L.Map, layer: L.LayerGroup, places: Place[], selectedId: string | null, onSelect: (id: string) => void) {
+export function renderMapMarkers(map: L.Map, layer: L.LayerGroup, places: Place[], selectedId: string | null, onSelect: (id: string) => void, hoveredId: string | null = null) {
   layer.clearLayers();
   const points = places.map(place => ({...map.latLngToContainerPoint([place.latitude, place.longitude]), id: place.id, place}));
   for (const cluster of clusterMapPoints(points)) {
@@ -15,10 +15,11 @@ export function renderMapMarkers(map: L.Map, layer: L.LayerGroup, places: Place[
     }
     const place = cluster.points[0].place;
     const selected = selectedId === place.id;
+    const hovered = hoveredId === place.id;
     const marker = L.marker([place.latitude, place.longitude], {
       title: `${place.name} · ${readinessLabels[place.readiness]}`, alt: place.name,
-      keyboard: true, riseOnHover: true, zIndexOffset: selected ? 1000 : 0,
-      icon: L.divIcon({html: createVenueMarker(place.category, place.readiness, selected, selected || map.getZoom() >= 14 ? place.name.split(" · ")[0] : undefined), className: "merchant-marker", iconSize: [40, 52], iconAnchor: [20, 50]}),
+      keyboard: true, riseOnHover: true, zIndexOffset: selected ? 1000 : hovered ? 900 : 0,
+      icon: L.divIcon({html: createVenueMarker(place.category, place.readiness, selected, selected || hovered || map.getZoom() >= 14 ? place.name.split(" · ")[0] : undefined, hovered), className: "merchant-marker", iconSize: [40, 52], iconAnchor: [20, 50]}),
     });
     marker.on("click", () => onSelect(place.id));
     marker.addTo(layer);

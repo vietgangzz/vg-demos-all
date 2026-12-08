@@ -18,6 +18,15 @@ export function ReadinessPill({place}: {place: Place}) {
   if (!summary.stars) return <span className="readiness level-0">Chưa có bình chọn</span>;
   return <span className={`readiness level-${summary.stars}`} title={`${starMeanings[summary.stars].label} ${starMeanings[summary.stars].detail}`}>{summary.stars}/5 sao · {readinessLabels[summary.stars]}{summary.fromVotes ? ` · ${summary.count}/${summary.total} người chọn` : ""}</span>;
 }
+/** Compact rating for list cards: colored star badge, label, muted vote share. */
+export function RatingLine({place}: {place: Place}) {
+  const summary = readinessSummary(place);
+  if (!summary.stars) return <span className="rating-line level-0"><b>–</b>Chưa có đánh giá</span>;
+  return <span className={`rating-line level-${summary.stars}`} title={`${starMeanings[summary.stars].label} ${starMeanings[summary.stars].detail}`}>
+    <b>{summary.stars}<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d={star} /></svg></b>{readinessLabels[summary.stars]}
+    {summary.fromVotes ? <em>{summary.count}/{summary.total} bình chọn</em> : summary.byAgreement ? <em>theo đối tác</em> : null}</span>;
+}
+
 export function TrustChip({place}: {place: Place}) {
   const trust = trustLevel(place);
   return <span className={`trust trust-${trust.tone}`} title={trust.detail}><i />{trust.short}</span>;

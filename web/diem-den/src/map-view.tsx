@@ -5,9 +5,11 @@ import {Icon} from "./icons";
 import {renderMapMarkers} from "./map-markers";
 import "leaflet/dist/leaflet.css";
 
-export function MapView({places, selectedId, onSelect, route}: {
+export function MapView({places, selectedId, onSelect, route, hoveredId = null, loading = false}: {
   places: Place[]; selectedId: string | null; onSelect: (id: string) => void; route?: [number, number][] | null;
+  hoveredId?: string | null; loading?: boolean;
 }) {
+  const hovered = useRef(hoveredId);
   const routeLayer = useRef<L.LayerGroup | null>(null);
   const routeActive = useRef(false);
   const container = useRef<HTMLDivElement>(null);
@@ -23,10 +25,11 @@ export function MapView({places, selectedId, onSelect, route}: {
   useEffect(() => { select.current = onSelect; }, [onSelect]);
   useEffect(() => { visiblePlaces.current = places; }, [places]);
   useEffect(() => { selection.current = selectedId; }, [selectedId]);
+  useEffect(() => { hovered.current = hoveredId; refreshMarkers.current?.(); }, [hoveredId]);
 
   useEffect(() => {
     if (!container.current) return;
-    const instance = L.map(container.current, {zoomControl: false, scrollWheelZoom: true, minZoom: 3, maxZoom: 19});
+    const instance = L.map(container.current, {zoomControl: false, scrollWheelZoom: true, minZoom: 5, maxZoom: 19, maxBounds: [[4, 97], [26, 115]], maxBoundsViscosity: 0.7});
     map.current = instance;
     instance.setView([18.69, 105.69], 12);
     const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -45,7 +48,7 @@ export function MapView({places, selectedId, onSelect, route}: {
       if (frame !== undefined) cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         frame = undefined;
-        renderMapMarkers(instance, markerLayer, visiblePlaces.current, selection.current, id => select.current(id));
+        renderMapMarkers(instance, markerLayer, visiblePlaces.current, selection.current, id => select.current(id), hovered.current);
       });
     };
     refreshMarkers.current = refresh;
@@ -77,7 +80,7 @@ export function MapView({places, selectedId, onSelect, route}: {
     const selected = places.find(place => place.id === selectedId);
     const selectionKey = selected ? `${selected.id}:${selected.latitude}:${selected.longitude}` : "";
     if (selected && selectionKey !== lastSelection.current) {
-      centerOn(instance, selected, Math.max(15, instance.getZoom()));
+      centerOn(instance, selected, Math.max(15, instance.getZoom()), true);
     }
     lastSelection.current = selectionKey;
     refreshMarkers.current?.();
@@ -106,7 +109,7 @@ export function MapView({places, selectedId, onSelect, route}: {
     <div className="live-map" ref={container} data-testid="live-map" />
     <div className="map-topbar"><button onClick={showAll} disabled={!places.length && !route}><Icon name="layers" />Xem tất cả ghim</button></div>
     {tileError && <p className="map-network-notice" role="status">Chưa tải được một phần bản đồ. Kiểm tra kết nối mạng nhé.</p>}
-    {!places.length && <p className="map-zero" role="status">Không có điểm bán trong bộ lọc hiện tại.</p>}
+    {!places.length && !loading && <p className="map-zero" role="status">Không có điểm bán trong bộ lọc hiện tại.</p>}
     <div className="map-legend"><span><i className="legend-green" />Sẵn sàng</span><span><i className="legend-amber" />Có điều kiện</span><span><i className="legend-red" />Hạn chế / không nhận</span><span><i className="legend-gray" />Chưa rõ</span></div>
   </section>;
 }
@@ -124,8 +127,11 @@ function fitPlaces(map: L.Map, places: Place[]) {
 function panelInset(map: L.Map) {
   return map.getSize().x > 900 ? (map.getSize().x > 1450 ? 464 : 432) : 0;
 }
-function centerOn(map: L.Map, place: Place, zoom: number) {
-  map.setView([place.latitude, place.longitude], zoom, {animate: false});
+function centerOn(map: L.Map, place: Place, zoom: number, animate = false) {
+  // Put the place in the middle of the area the floating panel leaves visible.
   const inset = panelInset(map);
-  if (inset) map.panBy([-inset / 2, 0], {animate: false});
+  const target = map.unproject(map.project([place.latitude, place.longitude], zoom).subtract([inset / 2, 0]), zoom);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animate && !calm) map.flyTo(target, zoom, {duration: 0.6});
+  else map.setView(target, zoom, {animate: false});
 }

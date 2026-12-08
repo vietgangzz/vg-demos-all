@@ -18,3 +18,10 @@ export function NetworkMark({name}: {name: CardNetwork}) {
 export function CardChip({name}: {name: CardNetwork}) {
   return <span className="card-chip"><NetworkMark name={name} />{name}</span>;
 }
+
+/** Marks-only row for dense lists; full names live in the tooltip and the detail view. */
+export function MethodMarks({methods, max = 6}: {methods: CardNetwork[]; max?: number}) {
+  if (!methods.length) return <span className="pc-methods-empty">Chưa rõ phương thức</span>;
+  const shown = methods.slice(0, max);
+  return <span className="pc-methods" aria-label={`Nhận: ${methods.join(", ")}`} title={methods.join(" · ")}>{shown.map(name => <NetworkMark key={name} name={name} />)}{methods.length > max && <em>+{methods.length - max}</em>}</span>;
+}
